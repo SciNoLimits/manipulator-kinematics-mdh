@@ -1,4 +1,4 @@
-alpha,a,theta,d
-0,0,90,d1
-90,0,90,d2
-90,0,0,d3
+alpha,a,theta,d,joint_type
+0,0,90,d1,P
+90,0,90,d2,P
+90,0,0,d3,P
