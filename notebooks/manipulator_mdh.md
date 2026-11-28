@@ -50,6 +50,16 @@ def mdh_tf(alpha, a, theta, d):
 
 
 ```python
+mdh_tf_mat = mdh_tf(alpha, a, theta, d)
+display(mdh_tf_mat)
+```
+
+
+$\displaystyle \left[\begin{matrix}\cos{\left(\theta \right)} & - \sin{\left(\theta \right)} & 0 & a\\\sin{\left(\theta \right)} \cos{\left(\alpha \right)} & \cos{\left(\alpha \right)} \cos{\left(\theta \right)} & - \sin{\left(\alpha \right)} & - d \sin{\left(\alpha \right)}\\\sin{\left(\alpha \right)} \sin{\left(\theta \right)} & \sin{\left(\alpha \right)} \cos{\left(\theta \right)} & \cos{\left(\alpha \right)} & d \cos{\left(\alpha \right)}\\0 & 0 & 0 & 1\end{matrix}\right]$
+
+
+
+```python
 param_files = os.listdir(PARAMS_DIR)
 display(param_files)
 ```
@@ -133,7 +143,7 @@ for param_file in param_files:
 
 ```
 
-Manipulator: Scara
+    Manipulator: Scara
 
 
 
@@ -159,6 +169,7 @@ Manipulator: Scara
       <th>a</th>
       <th>theta</th>
       <th>d</th>
+      <th>joint_type</th>
     </tr>
   </thead>
   <tbody>
@@ -168,6 +179,7 @@ Manipulator: Scara
       <td>0</td>
       <td>theta1</td>
       <td>d1</td>
+      <td>R</td>
     </tr>
     <tr>
       <th>1</th>
@@ -175,6 +187,7 @@ Manipulator: Scara
       <td>a2</td>
       <td>theta2</td>
       <td>0</td>
+      <td>R</td>
     </tr>
     <tr>
       <th>2</th>
@@ -182,6 +195,7 @@ Manipulator: Scara
       <td>a3</td>
       <td>0</td>
       <td>0</td>
+      <td>F</td>
     </tr>
     <tr>
       <th>3</th>
@@ -189,6 +203,7 @@ Manipulator: Scara
       <td>0</td>
       <td>0</td>
       <td>d4</td>
+      <td>P</td>
     </tr>
   </tbody>
 </table>
@@ -215,10 +230,10 @@ $\displaystyle A_{4} = \left[\begin{matrix}1 & 0 & 0 & 0\\0 & -1 & 0 & 0\\0 & 0 
 $\displaystyle {}^{0}T_{4} = \left[\begin{matrix}\cos{\left(\theta_{1} + \theta_{2} \right)} & \sin{\left(\theta_{1} + \theta_{2} \right)} & 0 & a_{2} \cos{\left(\theta_{1} \right)} + a_{3} \cos{\left(\theta_{1} + \theta_{2} \right)}\\\sin{\left(\theta_{1} + \theta_{2} \right)} & - \cos{\left(\theta_{1} + \theta_{2} \right)} & 0 & a_{2} \sin{\left(\theta_{1} \right)} + a_{3} \sin{\left(\theta_{1} + \theta_{2} \right)}\\0 & 0 & -1 & d_{1} - d_{4}\\0 & 0 & 0 & 1\end{matrix}\right]$
 
 
-====================================================================================================
+    ====================================================================================================
     
     
-Manipulator: Cylindrical
+    Manipulator: Cylindrical
 
 
 
@@ -244,6 +259,7 @@ Manipulator: Cylindrical
       <th>a</th>
       <th>theta</th>
       <th>d</th>
+      <th>joint_type</th>
     </tr>
   </thead>
   <tbody>
@@ -253,6 +269,7 @@ Manipulator: Cylindrical
       <td>0</td>
       <td>theta1</td>
       <td>d1</td>
+      <td>R</td>
     </tr>
     <tr>
       <th>1</th>
@@ -260,6 +277,7 @@ Manipulator: Cylindrical
       <td>0</td>
       <td>0</td>
       <td>d2</td>
+      <td>P</td>
     </tr>
     <tr>
       <th>2</th>
@@ -267,6 +285,7 @@ Manipulator: Cylindrical
       <td>0</td>
       <td>0</td>
       <td>d3</td>
+      <td>P</td>
     </tr>
   </tbody>
 </table>
@@ -289,10 +308,10 @@ $\displaystyle A_{3} = \left[\begin{matrix}1 & 0 & 0 & 0\\0 & 0 & 1 & d_{3}\\0 &
 $\displaystyle {}^{0}T_{3} = \left[\begin{matrix}\cos{\left(\theta_{1} \right)} & 0 & - \sin{\left(\theta_{1} \right)} & - d_{3} \sin{\left(\theta_{1} \right)}\\\sin{\left(\theta_{1} \right)} & 0 & \cos{\left(\theta_{1} \right)} & d_{3} \cos{\left(\theta_{1} \right)}\\0 & -1 & 0 & d_{1} + d_{2}\\0 & 0 & 0 & 1\end{matrix}\right]$
 
 
-====================================================================================================
+    ====================================================================================================
     
     
-Manipulator: Spherical
+    Manipulator: Spherical
 
 
 
@@ -318,6 +337,7 @@ Manipulator: Spherical
       <th>a</th>
       <th>theta</th>
       <th>d</th>
+      <th>joint_type</th>
     </tr>
   </thead>
   <tbody>
@@ -327,6 +347,7 @@ Manipulator: Spherical
       <td>0</td>
       <td>theta1</td>
       <td>d1</td>
+      <td>R</td>
     </tr>
     <tr>
       <th>1</th>
@@ -334,6 +355,7 @@ Manipulator: Spherical
       <td>0</td>
       <td>theta2</td>
       <td>0</td>
+      <td>R</td>
     </tr>
     <tr>
       <th>2</th>
@@ -341,6 +363,7 @@ Manipulator: Spherical
       <td>0</td>
       <td>0</td>
       <td>d3</td>
+      <td>P</td>
     </tr>
   </tbody>
 </table>
@@ -363,10 +386,10 @@ $\displaystyle A_{3} = \left[\begin{matrix}1 & 0 & 0 & 0\\0 & 0 & -1 & - d_{3}\\
 $\displaystyle {}^{0}T_{3} = \left[\begin{matrix}\cos{\left(\theta_{1} \right)} \cos{\left(\theta_{2} \right)} & - \sin{\left(\theta_{1} \right)} & \sin{\left(\theta_{2} \right)} \cos{\left(\theta_{1} \right)} & d_{3} \sin{\left(\theta_{2} \right)} \cos{\left(\theta_{1} \right)}\\\sin{\left(\theta_{1} \right)} \cos{\left(\theta_{2} \right)} & \cos{\left(\theta_{1} \right)} & \sin{\left(\theta_{1} \right)} \sin{\left(\theta_{2} \right)} & d_{3} \sin{\left(\theta_{1} \right)} \sin{\left(\theta_{2} \right)}\\- \sin{\left(\theta_{2} \right)} & 0 & \cos{\left(\theta_{2} \right)} & d_{1} + d_{3} \cos{\left(\theta_{2} \right)}\\0 & 0 & 0 & 1\end{matrix}\right]$
 
 
-====================================================================================================
+    ====================================================================================================
     
     
-Manipulator: Articulated
+    Manipulator: Articulated
 
 
 
@@ -392,6 +415,7 @@ Manipulator: Articulated
       <th>a</th>
       <th>theta</th>
       <th>d</th>
+      <th>joint_type</th>
     </tr>
   </thead>
   <tbody>
@@ -401,6 +425,7 @@ Manipulator: Articulated
       <td>0</td>
       <td>theta1</td>
       <td>d1</td>
+      <td>R</td>
     </tr>
     <tr>
       <th>1</th>
@@ -408,13 +433,15 @@ Manipulator: Articulated
       <td>0</td>
       <td>theta2</td>
       <td>0</td>
+      <td>R</td>
     </tr>
     <tr>
       <th>2</th>
       <td>0</td>
       <td>a2</td>
+      <td>theta3</td>
       <td>0</td>
-      <td>0</td>
+      <td>R</td>
     </tr>
     <tr>
       <th>3</th>
@@ -422,6 +449,7 @@ Manipulator: Articulated
       <td>a3</td>
       <td>0</td>
       <td>0</td>
+      <td>F</td>
     </tr>
   </tbody>
 </table>
@@ -437,7 +465,7 @@ $\displaystyle A_{2} = \left[\begin{matrix}\cos{\left(\theta_{2} \right)} & - \s
 
 
 
-$\displaystyle A_{3} = \left[\begin{matrix}1 & 0 & 0 & a_{2}\\0 & 1 & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right]$
+$\displaystyle A_{3} = \left[\begin{matrix}\cos{\left(\theta_{3} \right)} & - \sin{\left(\theta_{3} \right)} & 0 & a_{2}\\\sin{\left(\theta_{3} \right)} & \cos{\left(\theta_{3} \right)} & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right]$
 
 
 
@@ -445,7 +473,7 @@ $\displaystyle A_{4} = \left[\begin{matrix}1 & 0 & 0 & a_{3}\\0 & 1 & 0 & 0\\0 &
 
 
 
-$\displaystyle {}^{0}T_{4} = \left[\begin{matrix}\cos{\left(\theta_{1} \right)} \cos{\left(\theta_{2} \right)} & - \sin{\left(\theta_{2} \right)} \cos{\left(\theta_{1} \right)} & - \sin{\left(\theta_{1} \right)} & \left(a_{2} + a_{3}\right) \cos{\left(\theta_{1} \right)} \cos{\left(\theta_{2} \right)}\\\sin{\left(\theta_{1} \right)} \cos{\left(\theta_{2} \right)} & - \sin{\left(\theta_{1} \right)} \sin{\left(\theta_{2} \right)} & \cos{\left(\theta_{1} \right)} & \left(a_{2} + a_{3}\right) \sin{\left(\theta_{1} \right)} \cos{\left(\theta_{2} \right)}\\- \sin{\left(\theta_{2} \right)} & - \cos{\left(\theta_{2} \right)} & 0 & - a_{2} \sin{\left(\theta_{2} \right)} - a_{3} \sin{\left(\theta_{2} \right)} + d_{1}\\0 & 0 & 0 & 1\end{matrix}\right]$
+$\displaystyle {}^{0}T_{4} = \left[\begin{matrix}\cos{\left(\theta_{1} \right)} \cos{\left(\theta_{2} + \theta_{3} \right)} & - \sin{\left(\theta_{2} + \theta_{3} \right)} \cos{\left(\theta_{1} \right)} & - \sin{\left(\theta_{1} \right)} & \left(a_{2} \cos{\left(\theta_{2} \right)} + a_{3} \cos{\left(\theta_{2} + \theta_{3} \right)}\right) \cos{\left(\theta_{1} \right)}\\\sin{\left(\theta_{1} \right)} \cos{\left(\theta_{2} + \theta_{3} \right)} & - \sin{\left(\theta_{1} \right)} \sin{\left(\theta_{2} + \theta_{3} \right)} & \cos{\left(\theta_{1} \right)} & \left(a_{2} \cos{\left(\theta_{2} \right)} + a_{3} \cos{\left(\theta_{2} + \theta_{3} \right)}\right) \sin{\left(\theta_{1} \right)}\\- \sin{\left(\theta_{2} + \theta_{3} \right)} & - \cos{\left(\theta_{2} + \theta_{3} \right)} & 0 & - a_{2} \sin{\left(\theta_{2} \right)} - a_{3} \sin{\left(\theta_{2} + \theta_{3} \right)} + d_{1}\\0 & 0 & 0 & 1\end{matrix}\right]$
 
 
     ====================================================================================================
@@ -477,16 +505,53 @@ $\displaystyle {}^{0}T_{4} = \left[\begin{matrix}\cos{\left(\theta_{1} \right)} 
       <th>a</th>
       <th>theta</th>
       <th>d</th>
+      <th>joint_type</th>
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>0</td>
+      <td>90</td>
+      <td>d1</td>
+      <td>P</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>90</td>
+      <td>0</td>
+      <td>90</td>
+      <td>d2</td>
+      <td>P</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>90</td>
+      <td>0</td>
+      <td>0</td>
+      <td>d3</td>
+      <td>P</td>
+    </tr>
   </tbody>
 </table>
 </div>
 
 
 
-$\displaystyle {}^{0}T_{4} = \left[\begin{matrix}1 & 0 & 0 & 0\\0 & 1 & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right]$
+$\displaystyle A_{1} = \left[\begin{matrix}0 & -1 & 0 & 0\\1 & 0 & 0 & 0\\0 & 0 & 1 & d_{1}\\0 & 0 & 0 & 1\end{matrix}\right]$
+
+
+
+$\displaystyle A_{2} = \left[\begin{matrix}0 & -1 & 0 & 0\\0 & 0 & -1 & - d_{2}\\1 & 0 & 0 & 0\\0 & 0 & 0 & 1\end{matrix}\right]$
+
+
+
+$\displaystyle A_{3} = \left[\begin{matrix}1 & 0 & 0 & 0\\0 & 0 & -1 & - d_{3}\\0 & 1 & 0 & 0\\0 & 0 & 0 & 1\end{matrix}\right]$
+
+
+
+$\displaystyle {}^{0}T_{3} = \left[\begin{matrix}0 & 1 & 0 & d_{2}\\0 & 0 & 1 & d_{3}\\1 & 0 & 0 & d_{1}\\0 & 0 & 0 & 1\end{matrix}\right]$
 
 
     ====================================================================================================
